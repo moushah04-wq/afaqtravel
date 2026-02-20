@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFAQ Travel | رحلات أفاق</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        accent: {
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    },
+                    fontFamily: {
+                        'arabic': ['Cairo', 'sans-serif'],
+                        'english': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #06b6d4;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .lang-ar {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .lang-en {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* RTL/LTR adjustments */
+        html[dir="rtl"] .ltr-only {
+            display: none;
+        }
+        
+        html[dir="ltr"] .rtl-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">A</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">AFAQ Travel</h1>
+                        <p class="text-xs text-gray-500" data-en="Youth Travel Agency" data-ar="وكالة سفر للشباب">وكالة سفر للشباب</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
+                    <a href="#home" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+                    <a href="#destinations" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Destinations" data-ar="الوجهات">الوجهات</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Services" data-ar="الخدمات">الخدمات</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Contact" data-ar="تواصل">تواصل</a>
+                    
+                    <!-- Language Switcher -->
+                    <button id="language-switcher" class="flex items-center space-x-2 rtl:space-x-reverse px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition">
+                        <span class="text-primary-600 font-medium" data-en="AR" data-ar="EN">EN</span>
+                        <i data-lucide="globe" class="w-4 h-4 text-gray-600"></i>
+                    </button>
+                    
+                    <button onclick="openBookingModal()" class="px-6 py-2 bg-gradient-to-r from-primary-500 to-primary-700 text-white rounded-lg font-medium hover:shadow-lg transition">
+                        <span data-en="Book Now" data-ar="احجز الآن">احجز الآن</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+                    <a href="#destinations" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Destinations" data-ar="الوجهات">الوجهات</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Services" data-ar="الخدمات">الخدمات</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary-600 font-medium transition" data-en="Contact" data-ar="تواصل">تواصل</a>
+                    
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                        <button id="mobile-language-switcher" class="flex items-center space-x-2 rtl:space-x-reverse px-4 py-2 bg-gray-100 rounded-lg">
+                            <span class="text-primary-600 font-medium" data-en="AR" data-ar="EN">EN</span>
+                            <i data-lucide="globe" class="w-4 h-4 text-gray-600"></i>
+                        </button>
+                        
+                        <button onclick="openBookingModal()" class="px-6 py-2 bg-gradient-to-r from-primary-500 to-primary-700 text-white rounded-lg font-medium">
+                            <span data-en="Book Now" data-ar="احجز الآن">احجز الآن</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="container mx-auto px-4 py-12 md:py-20">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+            <!-- Hero Content -->
+            <div class="lg:w-1/2">
+                <div class="inline-flex items-center px-4 py-2 bg-primary-50 text-primary-700 rounded-full mb-6">
+                    <i data-lucide="map-pin" class="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                    <span class="text-sm font-medium" data-en="Available Destinations" data-ar="الوجهات المتاحة للسفر">الوجهات المتاحة للسفر</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    <span class="gradient-text" data-en="Travel Smart" data-ar="سافر بذكاء">سافر بذكاء</span>
+                    <br>
+                    <span data-en="Explore with Confidence" data-ar="واستكشف بثقة">واستكشف بثقة</span>
+                </h1>
+                
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl" data-en="Visa services, flights, and hotels — fast, organized, and reliable." data-ar="تأشيرات + طيران + فنادق — بسرعة وتنظيم وموثوقية.">
+                    تأشيرات + طيران + فنادق — بسرعة وتنظيم وموثوقية.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openBookingModal()" class="px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-700 text-white rounded-xl font-bold text-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                        <span data-en="Start Your Journey" data-ar="ابدأ رحلتك">ابدأ رحلتك</span>
+                        <i data-lucide="arrow-left" class="w-5 h-5 inline-block ml-2 rtl:rotate-180"></i>
+                    </button>
+                    
+                    <a href="#destinations" class="px-8 py-4 bg-white border-2 border-gray-200 text-gray-800 rounded-xl font-bold text-lg hover:border-primary-300 hover:bg-gray-50 transition">
+                        <span data-en="Browse Destinations" data-ar="تصفح الوجهات">تصفح الوجهات</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Image -->
+            <div class="lg:w-1/2 relative">
+                <div class="relative">
+                    <div class="w-full h-96 md:h-[500px] bg-gradient-to-br from-primary-100 to-accent-100 rounded-3xl overflow-hidden">
+                        <img src="http://static.photos/travel/1024x576/1" alt="Travel" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- Floating Stats -->
+                    <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-2xl p-6 w-64">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center">
+                                <i data-lucide="users" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div class="mr-4 rtl:mr-0 rtl:ml-4">
+                                <h3 class="text-2xl font-bold text-gray-900">500+</h3>
+                                <p class="text-gray-600 text-sm" data-en="Travelers" data-ar="مسافر">مسافر</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm" data-en="Joined our travel community" data-ar="انضموا إلى مجتمعنا">انضموا إلى مجتمعنا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visa Stats Section -->
+    <section class="container mx-auto px-4 py-12 md:py-16 scroll-reveal">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-en="Visa Stats (2025)" data-ar="إحصائيات التأشيرات (2025)">إحصائيات التأشيرات (2025)</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto" data-en="Our visa success rate for young travelers" data-ar="معدل نجاحنا في تأشيرات الشباب">معدل نجاحنا في تأشيرات الشباب</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <!-- Total Files Card -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="folder-open" class="w-10 h-10 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-5xl font-bold text-gray-900 mb-2">76</h3>
+                    <p class="text-gray-700 font-medium mb-2" data-en="Total Visa Files (2025)" data-ar="إجمالي ملفات التأشيرة (2025)">إجمالي ملفات التأشيرة (2025)</p>
+                    <p class="text-gray-500 text-sm" data-en="Applications processed" data-ar="الطلبات المعالجة">الطلبات المعالجة</p>
+                </div>
+            </div>
+            
+            <!-- Accepted Card -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="check-circle" class="w-10 h-10 text-green-600"></i>
+                    </div>
+                    <h3 class="text-5xl font-bold text-gray-900 mb-2">58</h3>
+                    <p class="text-gray-700 font-medium mb-2" data-en="Accepted Visas (2025)" data-ar="التأشيرات المقبولة (2025)">التأشيرات المقبولة (2025)</p>
+                    <p class="text-gray-500 text-sm" data-en="Successful applications" data-ar="الطلبات الناجحة">الطلبات الناجحة</p>
+                </div>
+            </div>
+            
+            <!-- Acceptance Rate Card -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-purple-50 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="trending-up" class="w-10 h-10 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-5xl font-bold text-gray-900 mb-2">76.3%</h3>
+                    <p class="text-gray-700 font-medium mb-2" data-en="Acceptance Rate (2025)" data-ar="معدل القبول (2025)">معدل القبول (2025)</p>
+                    <p class="text-gray-500 text-sm" data-en="Higher than average" data-ar="أعلى من المعدل المتوسط">أعلى من المعدل المتوسط</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-8">
+            <p class="text-gray-500 text-sm" data-en="*Based on completed 2025 cases." data-ar="*بناءً على ملفات سنة 2025 المكتملة.">*بناءً على ملفات سنة 2025 المكتملة.</p>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="container mx-auto px-4 py-12 md:py-20 scroll-reveal">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-en="Available Destinations" data-ar="الدول المتاحة للسفر">الدول المتاحة للسفر</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto" data-en="Choose from our available destinations and we handle everything for you." data-ar="اختر وجهتك من الدول المتاحة، وخلّي علينا كل الترتيبات (تأشيرة + طيران + فنادق).">
+                اختر وجهتك من الدول المتاحة، وخلّي علينا كل الترتيبات (تأشيرة + طيران + فنادق).
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Italy -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/10" alt="Italy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Italy" data-ar="إيطاليا">إيطاليا</h3>
+                    <p class="text-gray-600 mb-4" data-en="Historic cities and amazing cuisine" data-ar="مدن تاريخية ومأكولات رائعة">مدن تاريخية ومأكولات رائعة</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Italy')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Netherlands -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/20" alt="Netherlands" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Netherlands" data-ar="هولندا">هولندا</h3>
+                    <p class="text-gray-600 mb-4" data-en="Windmills, tulips and cycling routes" data-ar="طواحين الهواء، زهور التوليب ومسارات الدراجات">طواحين الهواء، زهور التوليب ومسارات الدراجات</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Netherlands')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Greece -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/30" alt="Greece" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Greece" data-ar="اليونان">اليونان</h3>
+                    <p class="text-gray-600 mb-4" data-en="Islands, mythology and beautiful beaches" data-ar="جزر، أساطير وشواطئ جميلة">جزر، أساطير وشواطئ جميلة</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Greece')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Spain -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/40" alt="Spain" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Spain" data-ar="إسبانيا">إسبانيا</h3>
+                    <p class="text-gray-600 mb-4" data-en="Flamenco, festivals and Mediterranean charm" data-ar="فلامنكو، مهرجانات وسحر البحر المتوسط">فلامنكو، مهرجانات وسحر البحر المتوسط</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Spain')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- France -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/50" alt="France" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="France" data-ar="فرنسا">فرنسا</h3>
+                    <p class="text-gray-600 mb-4" data-en="Eiffel Tower, fashion and fine dining" data-ar="برج إيفل، أزياء وأطعمة فاخرة">برج إيفل، أزياء وأطعمة فاخرة</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('France')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Germany -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/60" alt="Germany" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Germany" data-ar="ألمانيا">ألمانيا</h3>
+                    <p class="text-gray-600 mb-4" data-en="Castles, technology and vibrant cities" data-ar="قلاع، تكنولوجيا ومدن نابضة بالحياة">قلاع، تكنولوجيا ومدن نابضة بالحياة</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Germany')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tunisia -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/70" alt="Tunisia" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Tunisia" data-ar="تونس">تونس</h3>
+                    <p class="text-gray-600 mb-4" data-en="Desert, beaches and rich history" data-ar="صحراء، شواطئ وتاريخ غني">صحراء، شواطئ وتاريخ غني</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Tunisia')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Egypt -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100">
+                <div class="h-48 overflow-hidden">
+                    <img src="http://static.photos/travel/640x360/80" alt="Egypt" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="Egypt" data-ar="مصر">مصر</h3>
+                    <p class="text-gray-600 mb-4" data-en="Pyramids, Nile and ancient wonders" data-ar="أهرامات، نيل وعجائب قديمة">أهرامات، نيل وعجائب قديمة</p>
+                    <button class="w-full py-3 bg-primary-50 text-primary-700 rounded-lg font-medium hover:bg-primary-100 transition" onclick="openBookingModal('Egypt')">
+                        <span data-en="Select Destination" data-ar="اختر الوجهة">اختر الوجهة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container mx-auto px-4 py-12 md:py-20 scroll-reveal">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-en="Our Services" data-ar="خدماتنا">خدماتنا</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto" data-en="Complete travel solutions for young explorers" data-ar="حلول سفر كاملة للمستكشفين الشباب">حلول سفر كاملة للمستكشفين الشباب</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Visa Service -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg card-hover">
+                <div class="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="file-check" class="w-8 h-8 text-blue-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4" data-en="Visa Processing" data-ar="معالجة التأشيرات">معالجة التأشيرات</h3>
+                <p class="text-gray-600 mb-6" data-en="We handle all visa paperwork and appointments with high success rate." data-ar="نحن نتعامل مع كل أوراق التأشيرة والمواعيد بنسبة نجاح عالية.">
+                    نحن نتعامل مع كل أوراق التأشيرة والمواعيد بنسبة نجاح عالية.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Document preparation" data-ar="تحضير المستندات">تحضير المستندات</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Appointment scheduling" data-ar="جدولة المواعيد">جدولة المواعيد</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Follow-up until approval" data-ar="متابعة حتى الموافقة">متابعة حتى الموافقة</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Flight Booking -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg card-hover">
+                <div class="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="plane" class="w-8 h-8 text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4" data-en="Flight Booking" data-ar="حجز الطيران">حجز الطيران</h3>
+                <p class="text-gray-600 mb-6" data-en="Best flight deals with flexible dates and budget-friendly options." data-ar="أفضل عروض الطيران مع تواريخ مرنة وخيارات مناسبة للميزانية.">
+                    أفضل عروض الطيران مع تواريخ مرنة وخيارات مناسبة للميزانية.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Competitive prices" data-ar="أسعار منافسة">أسعار منافسة</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Multiple airlines" data-ar="شركات طيران متعددة">شركات طيران متعددة</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="24/7 support" data-ar="دعم على مدار الساعة">دعم على مدار الساعة</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Hotel Booking -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg card-hover">
+                <div class="w-16 h-16 bg-purple-50 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="hotel" class="w-8 h-8 text-purple-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4" data-en="Hotel Booking" data-ar="حجز الفنادق">حجز الفنادق</h3>
+                <p class="text-gray-600 mb-6" data-en="Comfortable and well-located accommodations for all budgets." data-ar="إقامة مريحة ومواقع جيدة لجميع الميزانيات.">
+                    إقامة مريحة ومواقع جيدة لجميع الميزانيات.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Verified reviews" data-ar="تقييمات موثقة">تقييمات موثقة</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Best locations" data-ar="أفضل المواقع">أفضل المواقع</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-2 rtl:ml-0 rtl:mr-2"></i>
+                        <span data-en="Flexible cancellation" data-ar="إلغاء مرن">إلغاء مرن</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">A</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">AFAQ Travel</h2>
+                            <p class="text-gray-400 text-sm" data-en="Youth Travel Agency" data-ar="وكالة سفر للشباب">وكالة سفر للشباب</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6" data-en="Making travel accessible and exciting for young explorers." data-ar="نجعل السفر في متناول ومتعة المستكشفين الشباب.">
+                        نجعل السفر في متناول ومتعة المستكشفين الشباب.
+                    </p>
+                    <div class="flex space-x-4 rtl:space-x-reverse">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6" data-en="Quick Links" data-ar="روابط سريعة">روابط سريعة</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+                        <li><a href="#destinations" class="text-gray-400 hover:text-white transition" data-en="Destinations" data-ar="الوجهات">الوجهات</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition" data-en="Services" data-ar="الخدمات">الخدمات</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition" data-en="Contact" data-ar="تواصل">تواصل</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6" data-en="Services" data-ar="الخدمات">الخدمات</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition" data-en="Visa Processing" data-ar="معالجة التأشيرة">معالجة التأشيرة</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition" data-en="Flight Booking" data-ar="حجز الطيران">حجز الطيران</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition" data-en="Hotel Booking" data-ar="حجز الفنادق">حجز الفنادق</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition" data-en="Travel Insurance" data-ar="تأمين السفر">تأمين السفر</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6" data-en="Contact Info" data-ar="معلومات التواصل">معلومات التواصل</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i data-lucide="mail" class="w-5 h-5 text-primary-400 ml-2 rtl:ml-0 rtl:mr-2 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Email</p>
+                                <a href="mailto:afaq.subratha@gmail.com" class="text-gray-400 hover:text-white transition">afaq.subratha@gmail.com</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="phone" class="w-5 h-5 text-primary-400 ml-2 rtl:ml-0 rtl:mr-2 mt-1"></i>
+                            <div>
+                                <p class="font-medium" data-en="WhatsApp" data-ar="واتساب">واتساب</p>
+                                <a href="https://wa.me/218944700044" class="text-gray-400 hover:text-white transition">+218944700044</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-primary-400 ml-2 rtl:ml-0 rtl:mr-2 mt-1"></i>
+                            <div>
+                                <p class="font-medium" data-en="Location" data-ar="الموقع">الموقع</p>
+                                <p class="text-gray-400" data-en="Sabratha, Libya" data-ar="صبراتة - ليبيا">صبراتة - ليبيا</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400" data-en="© 2024 AFAQ Travel. All rights reserved." data-ar="© 2024 رحلات أفاق. جميع الحقوق محفوظة.">
+                    © 2024 رحلات أفاق. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900" data-en="Book Your Trip" data-ar="احجز رحلتك">احجز رحلتك</h3>
+                <button onclick="closeBookingModal()" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-700"></i>
+                </button>
+            </div>
+            
+            <form id="booking-form">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2" data-en="Destination" data-ar="الوجهة">الوجهة</label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 rtl:right-auto rtl:left-3"></i>
+                            <input type="text" id="destination-input" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" placeholder="Italy" data-en-placeholder="Select destination" data-ar-placeholder="اختر الوجهة">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2" data-en="Full Name" data-ar="الاسم الكامل">الاسم الكامل</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2" data-en="Phone Number" data-ar="رقم الهاتف">رقم الهاتف</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2" data-en="Email Address" data-ar="البريد الإلكتروني">البريد الإلكتروني</label>
+                        <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2" data-en="Travel Date" data-ar="تاريخ السفر">تاريخ السفر</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2" data-en="Duration (days)" data-ar="المدة (أيام)">المدة (أيام)</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                <option value="7">7</option>
+                                <option value="10">10</option>
+                                <option value="14">14</option>
+                                <option value="21">21</option>
+                                <option value="30">30</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2" data-en="Special Requests" data-ar="طلبات خاصة">طلبات خاصة</label>
+                        <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" data-en-placeholder="Any special requirements..." data-ar-placeholder="أي متطلبات خاصة..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary-500 to-primary-700 text-white rounded-xl font-bold text-lg hover:shadow-xl transition">
+                        <span data-en="Submit Booking Request" data-ar="إرسال طلب الحجز">إرسال طلب الحجز</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Language Management
+        let currentLang = localStorage.getItem('afaq-lang') || 'ar';
+        
+        function applyLanguage() {
+            const dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = dir;
+            
+            // Update language switcher text
+            const switchers = document.querySelectorAll('#language-switcher span, #mobile-language-switcher span');
+            switchers.forEach(span => {
+                span.textContent = currentLang === 'ar' ? 'EN' : 'AR';
+            });
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-en], [data-ar]').forEach(element => {
+                const text = currentLang === 'ar' ? element.getAttribute('data-ar') : element.getAttribute('data-en');
+                if (text) {
+                    if (element.hasAttribute('placeholder')) {
+                        const placeholder = currentLang === 'ar' ? element.getAttribute('data-ar-placeholder') : element.getAttribute('data-en-placeholder');
+                        if (placeholder) element.placeholder = placeholder;
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            });
+            
+            // Update font classes
+            document.body.classList.toggle('lang-ar', currentLang === 'ar');
+            document.body.classList.toggle('lang-en', currentLang === 'en');
+        }
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('afaq-lang', currentLang);
+            applyLanguage();
+        }
+        
+        // Mobile Menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                lucide.createIcons({ icons: { menu: {} } });
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+                lucide.createIcons();
+            }
+        });
+        
+        // Booking Modal
+        function openBookingModal(destination = '') {
+            if (destination) {
+                document.getElementById('destination-input').value = destination;
+            }
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Booking Form Submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert(currentLang === 'ar' ? 'تم إرسال طلب الحجز بنجاح! سوف نتصل بك قريبًا.' : 'Booking request submitted successfully! We will contact you soon.');
+            closeBookingModal();
+            this.reset();
+        });
+        
+        // Scroll Reveal Animation
+        function checkScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+        
+        // Close modal when clicking outside
+        document.getElementById('booking-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+        
+        // Initialize language switchers
+        document.getElementById('language-switcher').addEventListener('click', toggleLanguage);
+        document.getElementById('mobile-language-switcher').addEventListener('click', toggleLanguage);
+        
+        // Apply language on load
+        applyLanguage();
+        
+        // Initial check for scroll reveal
+        checkScroll();
+    </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
